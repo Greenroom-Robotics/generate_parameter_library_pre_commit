@@ -1,0 +1,15 @@
+- id: validate-parameter-schema
+  name: Validate generate_parameter_library YAML Schema
+  description: Validates generate_parameter_library YAML files against JSON schema
+  entry: validate-parameter-schema
+  language: python
+  types: [yaml]
+  files: .*parameters\.yaml$
+
+- id: validate-parameter-schema-with-ui
+  name: Validate generate_parameter_library YAML Schema (with UI schema)
+  description: Validates generate_parameter_library YAML files against JSON schema, including additional_constraints UI schema validation
+  entry: validate-parameter-schema --ui-schema
+  language: python
+  types: [yaml]
+  files: .*parameters\.yaml$

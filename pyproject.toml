@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generate-parameter-library-schema-validator"
+version = "0.1.0"
+description = "Pre-commit hook for validating generate_parameter_library YAML files"
+authors = [
+    {name = "Greenroom Robotics"}
+]
+requires-python = ">=3.6"
+dependencies = [
+    "pyyaml>=5.0",
+    "jsonschema>=3.0",
+]
+
+[project.scripts]
+validate-parameter-schema = "schema_validator.validate_schema:main"
+
+[tool.setuptools]
+packages = ["schema_validator"]
+
+[tool.setuptools.package-data]
+schema_validator = ["*.json"]
